@@ -1,0 +1,70 @@
+name: knut_mobile
+description: "학교 앱 개선 프로젝트의 데모판 — 예시 데이터로 동작하며 학교 서버에 접속하지 않는다"
+publish_to: 'none'
+version: 0.1.3+4
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # 상태관리
+  flutter_riverpod: ^2.6.1
+
+  # 네트워크 (공개 데이터: 학사일정, 시내버스)
+  dio: ^5.7.0
+  connectivity_plus: ^6.1.0
+
+  # 캐시 DB 키 보관 · 앱 잠금
+  flutter_secure_storage: ^9.2.4
+  local_auth: ^2.3.0
+
+  # 캐시 변경 감지 해시
+  crypto: ^3.0.6
+
+  # 로컬 캐시 — 암호화 SQLite (아래 hooks: source: sqlite3mc).
+  # sqlite3_flutter_libs 는 평문 libsqlite3 를 따로 넣으므로 쓰지 않는다.
+  drift: ^2.21.0
+  sqlite3: ^3.5.2
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # 라우팅 / 유틸
+  go_router: ^14.6.2
+  collection: ^1.19.0
+  intl: ^0.20.2
+  url_launcher: ^6.3.2
+  qr_flutter: ^4.1.0
+  flutter_local_notifications: ^22.3.1
+  timezone: ^0.11.1
+  local_auth_android: ^1.0.56
+  local_auth_darwin: ^1.6.1
+
+  # 버스: 내 위치 → 가장 가까운 정류소 (좌표는 기기 밖으로 보내지 않는다)
+  geolocator: ^14.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.21.0
+  build_runner: ^2.4.13
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/tis_menus.json
+    - assets/certs/sectigo_rsa_dv_ca.pem
+    - assets/bus/schedule_999.json
+
+# 캐시 DB 를 SQLite3MultipleCiphers 로 빌드한다 (package:sqlite3 빌드 훅).
+# 평문 SQLite 로 바뀌면 lib/core/cache/app_db.dart 가 디스크 대신 메모리 DB 를 쓴다.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
